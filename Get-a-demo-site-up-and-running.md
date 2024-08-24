@@ -2,21 +2,13 @@
 ## Get something working locally
 My first task was to deploy k8s to Azure using cli. This allowed me to dig into how CICD might work for this technology. I started by cloning a Microsoft-managed repo which has an example pet store microservice web
 
-`git clone https://github.com/Azure-Samples/aks-store-demo`
+```
+git clone https://github.com/Azure-Samples/aks-store-demo
+```
 
+Once this was down I was able to run `docker compose -f docker-compose-quickstart.yml up -d`, which used a yaml file in the repo to create the images and start the application so I could see it running locally
 
-Once this was down I was able to run docker compose, which used a yaml file in the repo to create the images and start the application so I could see it running locally
-
-`docker compose -f docker-compose-quickstart.yml up -d`
-
-
-I was then able to see that 4 images had been created; the storefront, orderservice, productservice, and rabbitmq.
-
-`docker images`
-
-
-I could then test that the website was up and running by navigating to `http://localhost:8080`
-
+I was then able to use `docker images` to see that 4 images had been created; the storefront, orderservice, productservice, and rabbitmq. I tested that the website was up and running by navigating to `http://localhost:8080`
 
 ## Thats cool, now get it on the cloud
 OK, so I now have some docker files for my microservices and I've been able to prove that they do indeed work together to create a useable website. The next steps for me are to create a container registry and then host using AKS
