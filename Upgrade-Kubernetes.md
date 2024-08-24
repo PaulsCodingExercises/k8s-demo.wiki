@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 Software changes. Fast. Significant effort needs to be put towards keeping it as up-to-date as practical, otherwise you fall behind in both security and functionality. One of the usual key-benefits of PaaS is that the platform is kept up to date for you by your cloud provider. This is not the case with AKS, and that makes sense as its version changes are not in Microsoft's control; as they are unable to guarantee backwards compatibility they cannot automatically upgrade the platform otherwise it risks introducing breaking changes to the applications running on the cluster.
 
 # What can we upgrade to?
@@ -50,7 +50,7 @@ Before we run the upgrade, it is worth understand how that process works. AKS no
 4. This process repeats until all nodes in the cluster have been upgraded.
 5. At the end of the process, the last buffer node is deleted, maintaining the existing agent node count and zone balance.
 
-##Manual
+## Manual
 Upgrading AKS is another simple 1 line command
 ```
 az aks upgrade --resource-group k8s-demo-store --name k8s-demo-store-cluster --kubernetes-version KUBERNETES_VERSION
@@ -62,7 +62,7 @@ This process has a couple of important notes:
 * If no patch is specified, the cluster automatically upgrades to the minor version's latest GA patch. For example, setting --kubernetes-version to 1.28 results in the cluster upgrading to 1.28.9.
 
 
-##Automatic
+## Automatic
 ![image](https://github.com/user-attachments/assets/82417e17-6260-4e91-b908-f6c58e0f763f)
 
 Time to walk back what I said earlier. Automatic updates are possible, they are just disabled by default and I jumped at the opportunity drop an Arnie meme into this.
