@@ -15,4 +15,8 @@ I then iterated on this design to review architecture patterns.
 ## Building a new microservice using Golang
 Now that I can host a service on AKS and test that its working correctly, I wanted to build out my own simple microservice using golang.
 
-The first step was [building a hello world service](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Hello-world-microservice)
+1. The first step was [to actually get set up with go](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Micro-microservice)
+2. I then created [ a hello world service](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Microservice-hello-world)
+3. A single microservice isn't particularly useful so I wanted to establish a [server/client model](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Server-Client-microservice) to show how discovery and communication
+4. Now we are getting somewhere! Lets introduce some new patterns
+4.1 [Async communication](https://github.com/PaulsCodingExercises/k8s-demo/wiki/microservice-async)
