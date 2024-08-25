@@ -20,4 +20,4 @@ Now that I can host a service on AKS and test that its working correctly, I want
 3. A single microservice isn't particularly useful so I wanted to establish a [server/client model](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Server-Client-microservice) to show how discovery and communication works
 
 Now we are getting somewhere! Lets introduce some new patterns
-1. [Async communication](https://github.com/PaulsCodingExercises/k8s-demo/wiki/microservice-async)
+1. [Authentication](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Microservice-Auth)
