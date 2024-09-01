@@ -4,19 +4,19 @@ One of the more valuable features of kubernetes is its ability to scale and mana
 It is worth calling out some terminology as there is a difference between nodes, pods, and clusters, and they can both be scaled. 
 
 * A **node** is a worker unit. 
-** It provides the compute resources necessary for containers to run
-** It is in control of on or many pods (up to 110), which have one or many containers running on them
-** Every node must be connected to an API server that administers them
-*** The control plane checks to see if a node is healthy (Eg, it must be online, and have a valid DNS subdomain)
-*** The master can communicate with nodes. Typically developers might go through this route. It also helps in calculating when to create new, or delete old containers, as well as traffic routing
+  * It provides the compute resources necessary for containers to run
+  * It is in control of on or many pods (up to 110), which have one or many containers running on them
+  * Every node must be connected to an API server that administers them
+    * The control plane checks to see if a node is healthy (Eg, it must be online, and have a valid DNS subdomain)
+    * The master can communicate with nodes. Typically developers might go through this route. It also helps in calculating when to create new, or delete old containers, as well as traffic routing
 * A **pod** is an application unit.
-** It will contain one or more containers (applications)
-*** Containers on the same pod will share the same networking and storage resources
-*** As they are managed at the pod context, this means all containers in the pod will be scheduled/managed at the same time
-** Pods are ephemeral - that is, they are not designed to persist and therefore should be stateless
-** If a pod fails kubernetes will create a new instance to continue operations
+  * It will contain one or more containers (applications)
+    * Containers on the same pod will share the same networking and storage resources
+    * As they are managed at the pod context, this means all containers in the pod will be scheduled/managed at the same time
+  * Pods are ephemeral - that is, they are not designed to persist and therefore should be stateless
+  * If a pod fails kubernetes will create a new instance to continue operations
 * A **cluster** is a collection of nodes that might form an application or system
-** A max of 5000 nodes can be governed by its control plane
+  * A max of 5000 nodes can be governed by its control plane
  
 
 # Pods
