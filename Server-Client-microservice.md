@@ -31,6 +31,7 @@ We will start with the server. We will
 * Create a new service with the name serviceA
 * Registers the service with Go-micro's default registry to enable its discoverability
 
+
 ```
 package main
 
@@ -68,3 +69,47 @@ func main() {
 
 ```
 
+We now need a client which can call our service. We will 
+
+* initialise a new service with the name serviceB
+* call serverA's `Greeter.Hello()` method
+
+```
+package main
+
+import (
+        "context"
+        "fmt"
+        "log"
+
+        "go-micro.dev/v4"
+        "go-micro.dev/v4/client"
+)
+
+func main() {
+        // Create a new service
+        service := micro.NewService(micro.Name("serviceB"))
+        service.Init()
+
+        // Request message
+        req := service.Client().NewRequest("serviceA", "Greeter.Hello", &map[string]interface{}{}, client.WithContentType("application/json"))
+        rsp := &map[string]interface{}{}
+
+        // Call the service
+        if err := service.Client().Call(context.Background(), req, rsp); err != nil {
+                log.Fatalf("Error calling service A: %v", err)
+        }
+
+        fmt.Println("Successfully called service A")
+}
+```
+
+We are ready to test. We will run each service in its own terminal and the output will show the services communicating with each other
+
+```
+go run service-desc/main.go
+```
+
+```
+go run service-desc/client/main.go
+```
