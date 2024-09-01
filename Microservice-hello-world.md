@@ -32,7 +32,7 @@ func main() {
 		log.Fatal(err)
 	}
 }
-
+```
 ![image](https://github.com/user-attachments/assets/35c6efa5-4dc5-4b52-8a55-3628c8589e74)
 __Service is ready__
 
