@@ -36,7 +36,7 @@ func main() {
 ![image](https://github.com/user-attachments/assets/35c6efa5-4dc5-4b52-8a55-3628c8589e74)
 _Service is ready_
 
-```
+
 The code above defines a basic microservice. 
 
 * micro.NewService() creates a new service with the name we supplied
