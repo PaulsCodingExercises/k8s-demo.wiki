@@ -5,6 +5,8 @@ The purpose of this repo is to do some learning around k8s, golang, and microser
 ## Hosting pre-existing microservices on Kubernetes
 [My first step was to get a pre-existing site running using AKS](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Get-a-demo-site-up-and-running)
 
+[The site](http://85.210.122.218/)
+
 I then iterated on this design to review architecture patterns.
 
 1. Azure does not upgrade Kubernetes for you as that may introduce breaking changes, meaning you have to do it manually. [It's not that hard to do](https://github.com/PaulsCodingExercises/k8s-demo/wiki/Upgrade-Kubernetes) 
